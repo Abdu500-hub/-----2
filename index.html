@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النضال مصنع الأبطال</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS: التصميم الكامل للموقع --- */
+        :root {
+            --primary-color: #00ff9d; /* اللون الأخضر النيون */
+            --bg-color: #0a0a0a; /* خلفية سوداء داكنة */
+            --card-bg-color: rgba(10, 25, 47, 0.85);
+            --border-color: rgba(0, 255, 157, 0.3);
+            --text-color: #e6f1ff;
+            --shadow-color: rgba(0, 255, 157, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        #matrix-background {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden;
+        }
+
+        header {
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px; text-align: center; flex-direction: column;
+            gap: 10px; animation: fadeInDown 1s ease-out;
+        }
+
+        .logo-container img {
+            width: 80px; height: 80px; border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 15px var(--shadow-color);
+        }
+
+        .logo-container h1 {
+            font-size: 2.5rem; color: var(--primary-color);
+            text-shadow: 0 0 10px var(--shadow-color);
+        }
+
+        main { padding: 20px; }
+        .hidden { display: none !important; }
+
+        #home-view h2 {
+            text-align: center; margin-bottom: 30px; font-size: 1.8rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .categories-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; max-width: 1200px; margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.7s backwards;
+        }
+
+        .card {
+            background: var(--card-bg-color); border: 1px solid var(--border-color);
+            border-radius: 8px; padding: 25px; text-align: center; cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 25px var(--shadow-color);
+        }
+
+        .card i {
+            font-size: 3rem; color: var(--primary-color);
+            margin-bottom: 15px; text-shadow: 0 0 10px var(--shadow-color);
+        }
+
+        .card h3 { font-size: 1.5rem; color: var(--text-color); }
+
+        #tips-view {
+            background-color: rgba(0, 0, 0, 0.9); border: 1px solid var(--border-color);
+            border-radius: 8px; padding: 25px; max-width: 900px;
+            margin: 20px auto; font-family: 'Share Tech Mono', monospace;
+            animation: zoomIn 0.5s ease-out;
+        }
+        
+        #terminal-header {
+            display: flex; align-items: center; justify-content: space-between;
+            background: #222; padding: 8px 15px; border-top-left-radius: 5px;
+            border-top-right-radius: 5px; margin-bottom: 15px;
+        }
+        
+        #terminal-title { color: var(--primary-color); }
+        
+        #back-button {
+            background: none; border: 1px solid #ff4d4d; color: #ff4d4d;
+            padding: 5px 15px; border-radius: 5px; cursor: pointer; transition: all 0.3s;
+        }
+        #back-button:hover { background: #ff4d4d; color: #0a0a0a; box-shadow: 0 0 10px #ff4d4d;}
+
+        #tips-container {
+            min-height: 100px; padding: 15px; line-height: 1.8; font-size: 1.1rem;
+            background: #0c0c0c; border-radius: 5px;
+        }
+        
+        .tip { margin-bottom: 10px; animation: typeEffect 0.5s forwards; }
+        
+        .tip::before { content: '> '; color: var(--primary-color); }
+
+        #controls { text-align: center; margin-top: 20px; }
+
+        #next-tip-button {
+            background: var(--primary-color); color: var(--bg-color);
+            border: none; padding: 10px 25px; font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif; border-radius: 5px;
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        #next-tip-button:hover {
+            transform: scale(1.05); box-shadow: 0 0 15px var(--shadow-color);
+        }
+        #next-tip-button:disabled {
+            background: #555; color: #999; cursor: not-allowed;
+            transform: none; box-shadow: none;
+        }
+
+
+        /* حركات الأنيميشن */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes typeEffect { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix-background"></canvas>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHXzqzRvV1UUkfym15kBwHa2VKT4TlkuDCKg&s" alt="شعار مدرسة النضال">
+            <h1>النضال مصنع الأبطال</h1>
+        </div>
+    </header>
+
+    <main>
+        <section id="home-view">
+            <h2>[ اختر فئة الإرشاد ]</h2>
+            <div class="categories-grid">
+                <div class="card" data-category="time"><i class="fas fa-hourglass-half"></i><h3>إدارة الوقت</h3></div>
+                <div class="card" data-category="tech"><i class="fas fa-microchip"></i><h3>التكنولوجيا والبرمجة</h3></div>
+                <div class="card" data-category="science"><i class="fas fa-atom"></i><h3>العلوم</h3></div>
+                <div class="card" data-category="math"><i class="fas fa-infinity"></i><h3>الرياضيات</h3></div>
+                <div class="card" data-category="social"><i class="fas fa-landmark"></i><h3>الدراسات والتاريخ</h3></div>
+                <div class="card" data-category="islam"><i class="fas fa-kaaba"></i><h3>الدين الإسلامي</h3></div>
+            </div>
+        </section>
+
+        <section id="tips-view" class="hidden">
+            <div id="terminal-header">
+                <span id="terminal-title"></span>
+                <button id="back-button">خروج</button>
+            </div>
+            <div id="tips-container">
+                </div>
+            <div id="controls">
+                <button id="next-tip-button">أظهر نصيحة أخرى</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const canvas = document.getElementById('matrix-background');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%';
+            const fontSize = 16;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+            for (let x = 0; x < columns; x++) drops[x] = 1;
+
+            function drawMatrix() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#00ff9d';
+                ctx.font = fontSize + 'px arial';
+                for (let i = 0; i < drops.length; i++) {
+                    const text = letters[Math.floor(Math.random() * letters.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }
+            setInterval(drawMatrix, 33);
+            
+            // --- قاعدة بيانات النصائح ---
+            const tipsData = {
+                time: {
+                    title: 'System.load("TimeManagement.dll")',
+                    tips: ['ابدأ يومك بتحديد أهم 3 أولويات.', 'استخدم قاعدة الدقيقتين: إذا كانت المهمة تستغرق أقل من دقيقتين، قم بها فورًا.', 'خطط لأسبوعك كل يوم أحد.', 'تعلم أن تقول "لا" للمهام غير المهمة.', 'خصص فترات زمنية محددة لوسائل التواصل الاجتماعي.', 'استخدم أدوات مثل Trello لتتبع مهامك.', 'قسم المشاريع الكبيرة إلى مهام صغيرة.', 'خذ فترات راحة قصيرة لتجديد طاقتك.', 'لا تقع في فخ تعدد المهام.', 'راجع إنجازاتك في نهاية اليوم.']
+                },
+                tech: {
+                    title: 'Booting: Tech_and_Programming.exe',
+                    tips: ['تعلم أساسيات سطر الأوامر (Command Line).', 'استخدم مدير كلمات مرور لحماية حساباتك.', 'افهم كيفية عمل Git و GitHub.', 'لا تنسخ وتلصق الكود دون فهمه.', 'اختر لغة برمجة واحدة وركز عليها حتى تتقنها.', 'اقرأ الكود الذي كتبه المبرمجون المحترفون.', 'ساهم في المشاريع المفتوحة المصدر.', 'تعلم هياكل البيانات والخوارزميات.', 'لا تتوقف عن بناء المشاريع الصغيرة.', 'حافظ على تحديث معلوماتك باستمرار.']
+                },
+                science: {
+                    title: 'Executing: Science_Principles.bin',
+                    tips: ['الفرضية هي توقع قابل للاختبار.', 'لا تخف من الفشل في التجارب.', 'اربط المفاهيم العلمية بحياتك اليومية.', 'طور فضولك وشكك دائمًا في المعلومات.', 'تعلم قراءة الأوراق البحثية المبسطة.', 'الرياضيات هي لغة الكون.', 'الطبيعة هي أكبر مختبر، راقبها.', 'فهم المنهج العلمي هو أهم أداة للتفكير.', 'شاهد الوثائقيات العلمية لتوسيع آفاقك.', 'اشرح مفهومًا علميًا صعبًا لشخص آخر.']
+                },
+                math: {
+                    title: 'Calculating: Math_Logic.lib',
+                    tips: ['لا تحفظ القوانين، بل افهم البرهان.', 'حل المسائل بانتظام هو تمرين عقلي.', 'عندما تواجه مسألة صعبة، حاول تبسيطها.', 'ارسم المشكلة، فالتمثيل البصري يساعد.', 'الخطأ في الرياضيات فرصة للتعلم.', 'علم شخصًا آخر كيفية حل مسألة.', 'تعلم تاريخ الرياضيات لتقدير جمالها.', 'تدرب على الحساب الذهني لزيادة سرعتك.', 'فهم العلاقة بين الجبر والهندسة.', 'الرياضيات تكمن في كل شيء حولنا.']
+                },
+                social: {
+                    title: 'Loading: History_Archives.dat',
+                    tips: ['التاريخ لا يكرر نفسه، لكنه يتناغم.', 'لفهم الحاضر، ادرس الماضي.', 'اقرأ المصادر الأولية ك الرسائل واليوميات.', 'لا تنظر للتاريخ كقائمة أسماء، بل كقصص.', 'ادرس الجغرافيا جنبًا إلى جنب مع التاريخ.', 'فكر بشكل نقدي في من كتب التاريخ.', 'قارن بين وجهات نظر مختلفة لنفس الحدث.', 'السفر إلى المواقع التاريخية يمنحك اتصالاً أعمق.', 'افهم السياق الاقتصادي والاجتماعي للفترة.', 'تعلم من أخطاء الماضي لتجنب تكرارها.']
+                },
+                islam: {
+                    title: 'Connecting: Islamic_Guidance.sys',
+                    tips: ['تدبر آية واحدة خير من قراءة جزء دون فهم.', 'اجعل لسانك رطبًا بذكر الله.', 'بر الوالدين مفتاح التوفيق والبركة.', 'تعلم سيرة النبي ﷺ لتجد القدوة الحسنة.', 'الصدقة تطفئ غضب الرب.', 'حافظ على صلاة الضحى.', 'لا تحتقر من المعروف شيئًا.', 'اغتنم خمسًا قبل خمس.', 'حسن الخلق أثقل ما في الميزان.', 'جدد نيتك دائمًا واجعل كل أعمالك عبادة.']
+                }
+            };
+
+            // يمكنك استخدام هذه الدالة لتوليد المزيد من النصائح تلقائيًا
+            function generateMoreTips(targetCount) {
+                for (const category in tipsData) {
+                    const baseTips = [...tipsData[category].tips];
+                    while (tipsData[category].tips.length < targetCount) {
+                        const randomIndex = Math.floor(Math.random() * baseTips.length);
+                        tipsData[category].tips.push(baseTips[randomIndex]);
+                    }
+                }
+            }
+            generateMoreTips(1000); // توليد 1000 نصيحة لكل فئة
+
+            const homeView = document.getElementById('home-view');
+            const tipsView = document.getElementById('tips-view');
+            const backButton = document.getElementById('back-button');
+            const terminalTitle = document.getElementById('terminal-title');
+            const tipsContainer = document.getElementById('tips-container');
+            const nextTipButton = document.getElementById('next-tip-button');
+            const categoryCards = document.querySelectorAll('.card');
+
+            let currentTips = [];
+            let currentTipIndex = 0;
+
+            function showTip() {
+                if (currentTipIndex < currentTips.length) {
+                    const tipText = currentTips[currentTipIndex];
+                    tipsContainer.innerHTML = `<div class="tip">${tipText}</div>`;
+                    nextTipButton.disabled = false;
+                    
+                    if (currentTipIndex === currentTips.length - 1) {
+                        nextTipButton.textContent = 'انتهت النصائح!';
+                        nextTipButton.disabled = true;
+                    } else {
+                        nextTipButton.textContent = 'أظهر نصيحة أخرى';
+                    }
+                }
+            }
+
+            categoryCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.dataset.category;
+                    const data = tipsData[category];
+                    
+                    // إعادة تعيين الحالة عند اختيار فئة جديدة
+                    currentTips = data.tips;
+                    currentTipIndex = 0;
+                    
+                    terminalTitle.textContent = data.title;
+                    showTip();
+
+                    homeView.classList.add('hidden');
+                    tipsView.classList.remove('hidden');
+                });
+            });
+
+            nextTipButton.addEventListener('click', () => {
+                currentTipIndex++;
+                showTip();
+            });
+
+            backButton.addEventListener('click', () => {
+                tipsView.classList.add('hidden');
+                homeView.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
